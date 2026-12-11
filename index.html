@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContaCerta | Formação de preço</title>
+  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">CC<span> / </span>CONTA CERTA</div>
+    <div class="hero"><div><p class="sobretitulo">MATEMÁTICA APLICADA • PEQUENOS NEGÓCIOS</p><h1>Do preparo ao<br><em>preço de venda.</em></h1><p class="intro">Organize os gastos da receita, entenda quanto custa cada unidade e encontre um valor de venda sustentável.</p></div><div class="hero-selo"><b>01</b><span>Calculadora<br>de produção</span></div></div>
+    <nav><a href="#producao">Produção</a><a href="#despesas">Despesas</a><a href="#painel">Resultado</a><a href="#memoria">Memória de cálculo</a></nav>
+  </header>
+  <main>
+    <section class="identificacao"><div><p class="sobretitulo">ETAPA INICIAL</p><h2>Dados da receita</h2><p>Defina o lote que será usado como base para os cálculos.</p></div><div class="campos"><label>Nome da receita<input id="nome" value="Pastel de carne"></label><label>Unidades produzidas<input id="rendimento" type="number" min="1" value="15"></label></div></section>
+    <div class="colunas">
+      <div class="principal">
+        <section class="bloco" id="producao"><div class="titulo-secao"><span class="indice">A</span><div><p class="sobretitulo">COMPOSIÇÃO DO PRODUTO</p><h2>Ingredientes utilizados</h2></div></div><p class="explica">Informe o preço pago pela embalagem, a quantidade comprada e quanto será consumido no lote. Use unidades compatíveis.</p>
+          <h3 class="subtitulo">Massa</h3><div id="massa" class="lista"></div><button class="adicionar" data-lista="massa">＋ Incluir item na massa</button>
+          <h3 class="subtitulo">Recheio</h3><div id="recheio" class="lista"></div><button class="adicionar" data-lista="recheio">＋ Incluir item no recheio</button>
+        </section>
+        <section class="bloco" id="despesas"><div class="titulo-secao"><span class="indice">B</span><div><p class="sobretitulo">GASTOS COMPLEMENTARES</p><h2>Despesas da produção</h2></div></div><p class="explica">Adicione despesas que não foram informadas como ingredientes. Classifique cada uma conforme seu comportamento.</p><div id="outros" class="lista"></div><button class="adicionar" data-lista="outros">＋ Adicionar despesa</button>
+          <label class="opcao"><input type="checkbox" id="sobras"> Considerar como custo fixo o valor dos ingredientes comprados e não utilizados.</label>
+        </section>
+        <section class="bloco"><div class="titulo-secao"><span class="indice">C</span><div><p class="sobretitulo">POLÍTICA DE PREÇO</p><h2>Parâmetros de venda</h2></div></div><div class="parametros"><label>CMV desejado <output id="cmvOut">30%</output><input id="cmv" type="range" min="25" max="40" value="30"></label><label>Arredondamento<select id="arred"><option value="0.5">Próximo R$ 0,50 acima</option><option value="1">Próximo R$ 1,00 acima</option><option value="0.1">Próximo R$ 0,10 acima</option><option value="0">Sem arredondar</option></select></label><label>Preço praticado por concorrente (opcional)<input id="concorrente" inputmode="decimal" placeholder="Ex.: 8,00"></label></div></section>
+      </div>
+      <aside class="painel" id="painel"><p class="sobretitulo">VISÃO GERAL DO LOTE</p><h2 id="tituloResultado">Sua análise</h2><div class="destaque"><span>Custo estimado por unidade</span><strong id="custoUnit">—</strong></div><div class="preco"><span>Preço de venda recomendado</span><strong id="precoVenda">—</strong><small id="precoNota">Aguardando dados</small></div><div class="quadro"><div><span>Custo variável</span><b id="cv">—</b></div><div><span>Custo fixo</span><b id="cf">—</b></div><div><span>Custo total do lote</span><b id="ct">—</b></div><div><span>Lucro por unidade</span><b id="lucroUnit">—</b></div><div><span>Margem estimada</span><b id="margem">—</b></div><div><span>Ponto de equilíbrio</span><b id="equilibrio">—</b></div></div><p id="comparacao" class="comparacao">Informe os dados para gerar a análise.</p><button id="imprimir" class="imprimir">Imprimir análise / salvar PDF</button><button id="restaurar" class="texto-btn">Restaurar valores de exemplo</button></aside>
+    </div>
+    <section class="bloco memoria" id="memoria"><div class="titulo-secao"><span class="indice">D</span><div><p class="sobretitulo">ENTENDA OS NÚMEROS</p><h2>Memória de cálculo</h2></div></div><p class="explica">As fórmulas abaixo mostram como os valores do painel são formados. A demonstração é atualizada conforme os dados informados.</p><div id="detalhes" class="detalhes"></div><div class="cenarios"><h3>Simulação de preço por CMV</h3><div id="tabelaCenarios"></div></div><div class="cenarios"><h3>Resultado conforme as vendas</h3><div id="tabelaVendas"></div></div><div class="nota-final"><b>Premissas do modelo</b><p>O cálculo considera receita padronizada, preço de compra constante e todos os produtos vendidos pelo mesmo preço. Mão de obra, aluguel, impostos, taxas de cartão ou aplicativo e perdas precisam ser avaliados à parte. O CMV é aplicado ao custo variável; a contribuição por unidade ajuda a pagar os custos fixos.</p></div></section>
+    <footer>CONTA CERTA <span>•</span> Matemática aplicada à formação de preço</footer>
+  </main>
+</body></html>
